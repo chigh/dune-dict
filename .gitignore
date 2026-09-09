@@ -1,0 +1,11 @@
+# Build output. StarDict files are published as release assets, not committed.
+/dist/
+
+# The source epub is not ours to redistribute.
+*.epub
+
+# Python
+__pycache__/
+*.py[cod]
+
+.claude/
