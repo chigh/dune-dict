@@ -1,5 +1,11 @@
 # Dune Saga Dictionary
 
+Originally from https://github.com/dj-louw/dune-dict
+
+Added steps to create a dictionary for Kobo ereaders.
+
+---
+
 A lookup dictionary for the in-universe words of Frank Herbert's Dune saga, books 1 to 6.
 It covers Fremen and Imperium vocabulary, factions, planets, technology, and characters.
 
@@ -118,3 +124,49 @@ books.
 
 This is an unofficial fan reference. It is not endorsed by the rights holders. Check
 your own position before you publish or redistribute it.
+
+--- 
+
+# Addendum for Kobo
+
+## Instructions for building a Kobo dictionary.
+
+1. Create a python virtual environment and "activate" it.
+
+refer to: [python standard library](https://docs.python.org/3/library/venv.html)
+
+
+```
+python3 -m venv /path/to/virtual/environment
+```
+
+I chose:
+
+```
+python3 -m venv ~/.venv/kobo
+. ~/.venv/kobo/bin/activate
+```
+
+2. Install  pyglossary marisa-trie
+
+```
+pip install pyglossary marisa-trie
+```
+
+The following are contained in the ./scripts/kobo.sh
+
+3. Tag the dictionary file
+
+```
+awk -F'\t' 'BEGIN{OFS="\t"} {print $1, $2 "<p><i>Dune glossary</i></p>"}' dune-dict.txt > dist/dune-tagged.txt
+```
+
+4. Create the dictionary
+
+```
+pyglossary dune-tagged.txt dist/dicthtml-du.zip --read-format=Tabfile --write-format=Kobo
+```
+
+5. Copy `dist/dicthtml-du.zip` to `.kobo/custom-dict` on your Kobo device. 
+
+Unfortunately, due to how the Kobo will use the dictionary, it will show up in your menu list of dictionaries as "dicthtml-du.zip"
