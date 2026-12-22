@@ -11,6 +11,8 @@ INPUT="${REPO_DIR}/dune-dict-mod.txt"   # I made some minor modifications for
                                         #   myself. So, that is my starting
                                         #   point.
 
+[[ -d "$OUT_DIR" ]] || mkdir -p "${OUT_DIR}"
+
 cd "${REPO_DIR}"  || { 
     printf '%s\n' "error: unable to chage to repo directory"
     exit 1; 
